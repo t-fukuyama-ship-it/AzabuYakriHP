@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>福山研 | 乳酸菌麻布株と伴侶動物ヘルスケア研究</title>
+  <meta name="description" content="福山研のトップページ案。乳酸菌麻布株、産学連携、共同研究、博士課程・修士課程希望者向け情報を紹介します。">
+  <style>
+    :root {
+      --ink: #17211d;
+      --muted: #5b6863;
+      --line: #dbe3de;
+      --paper: #fbfcf9;
+      --soft: #eef5ee;
+      --accent: #0f8a6a;
+      --accent-dark: #07553f;
+      --gold: #b68b2d;
+      --white: #ffffff;
+      --shadow: 0 24px 70px rgba(13, 44, 33, .14);
+      font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.75;
+      letter-spacing: 0;
+    }
+
+    a { color: inherit; }
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .site-header {
+      position: fixed;
+      z-index: 20;
+      top: 0;
+      left: 0;
+      right: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      min-height: 72px;
+      padding: 18px clamp(20px, 5vw, 64px);
+      color: var(--white);
+      background: linear-gradient(180deg, rgba(10, 23, 19, .68), rgba(10, 23, 19, .08));
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: clamp(18px, 2vw, 24px);
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .nav {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .nav a {
+      color: rgba(255, 255, 255, .9);
+      text-decoration: none;
+    }
+
+    .nav a:hover { color: var(--white); }
+
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      display: grid;
+      align-items: end;
+      overflow: hidden;
+      color: var(--white);
+      isolation: isolate;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(90deg, rgba(6, 18, 15, .88) 0%, rgba(6, 18, 15, .64) 38%, rgba(6, 18, 15, .15) 72%), url("./assets/fukuyama-lab-hero.png");
+      background-size: cover;
+      background-position: center;
+      z-index: -2;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 32%;
+      background: linear-gradient(0deg, rgba(6, 18, 15, .72), rgba(6, 18, 15, 0));
+      z-index: -1;
+    }
+
+    .hero-inner {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 120px 0 54px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 18px;
+      color: rgba(255, 255, 255, .86);
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 42px;
+      height: 2px;
+      background: var(--gold);
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 780px;
+      font-size: clamp(48px, 9vw, 116px);
+      line-height: .95;
+      letter-spacing: 0;
+      font-weight: 900;
+    }
+
+    .hero-copy {
+      max-width: 680px;
+      margin: 26px 0 0;
+      font-size: clamp(17px, 2vw, 23px);
+      line-height: 1.7;
+      color: rgba(255, 255, 255, .9);
+      font-weight: 600;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 34px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 12px 20px;
+      border-radius: 6px;
+      font-weight: 800;
+      text-decoration: none;
+      line-height: 1.2;
+    }
+
+    .button.primary {
+      background: var(--accent);
+      color: var(--white);
+      box-shadow: 0 14px 40px rgba(15, 138, 106, .28);
+    }
+
+    .button.secondary {
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, .42);
+      background: rgba(255, 255, 255, .08);
+      backdrop-filter: blur(10px);
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1px;
+      width: min(820px, 100%);
+      margin-top: 48px;
+      background: rgba(255, 255, 255, .22);
+      border: 1px solid rgba(255, 255, 255, .2);
+    }
+
+    .metric {
+      padding: 18px 20px;
+      background: rgba(8, 28, 22, .48);
+      backdrop-filter: blur(12px);
+    }
+
+    .metric strong {
+      display: block;
+      font-size: clamp(24px, 3vw, 34px);
+      line-height: 1.1;
+    }
+
+    .metric span {
+      display: block;
+      margin-top: 5px;
+      color: rgba(255, 255, 255, .76);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    section {
+      padding: clamp(72px, 10vw, 124px) clamp(20px, 5vw, 64px);
+    }
+
+    .inner {
+      width: min(1120px, 100%);
+      margin: 0 auto;
+    }
+
+    .section-kicker {
+      margin: 0 0 12px;
+      color: var(--accent-dark);
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(30px, 4.4vw, 56px);
+      line-height: 1.18;
+      letter-spacing: 0;
+    }
+
+    h3 {
+      margin: 0;
+      font-size: clamp(20px, 2.3vw, 28px);
+      line-height: 1.35;
+      letter-spacing: 0;
+    }
+
+    p { margin: 0; }
+
+    .lead {
+      max-width: 760px;
+      margin-top: 22px;
+      color: var(--muted);
+      font-size: clamp(16px, 1.8vw, 19px);
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(320px, .82fr);
+      gap: clamp(36px, 6vw, 72px);
+      align-items: center;
+    }
+
+    .image-panel {
+      overflow: hidden;
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      background: var(--soft);
+    }
+
+    .image-panel img {
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    .check-list {
+      display: grid;
+      gap: 14px;
+      margin: 32px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .check-list li {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 12px;
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .check-list li::before {
+      content: "";
+      width: 22px;
+      height: 22px;
+      margin-top: 3px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 50% 50%, var(--accent) 0 34%, transparent 36%), var(--soft);
+      border: 1px solid rgba(15, 138, 106, .25);
+    }
+
+    .band {
+      background: var(--white);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .proof-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      margin-top: 42px;
+    }
+
+    .proof {
+      padding-top: 20px;
+      border-top: 3px solid var(--accent);
+    }
+
+    .proof p {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .research {
+      display: grid;
+      grid-template-columns: .78fr 1fr;
+      gap: clamp(32px, 5vw, 64px);
+      align-items: start;
+    }
+
+    .topic-list {
+      display: grid;
+      gap: 1px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      background: var(--line);
+      border: 1px solid var(--line);
+    }
+
+    .topic-list li {
+      display: grid;
+      grid-template-columns: 48px 1fr;
+      gap: 18px;
+      align-items: start;
+      padding: 22px;
+      background: var(--paper);
+    }
+
+    .topic-list b {
+      color: var(--accent-dark);
+      font-size: 14px;
+    }
+
+    .topic-list span {
+      display: block;
+      color: var(--muted);
+      font-size: 15px;
+      font-weight: 500;
+    }
+
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 40px;
+    }
+
+    .news-item {
+      min-height: 250px;
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--white);
+    }
+
+    .news-item time,
+    .news-label {
+      color: var(--accent-dark);
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .news-item h3 { margin-top: 12px; }
+
+    .news-item p {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .cta {
+      background: var(--accent-dark);
+      color: var(--white);
+    }
+
+    .cta .inner {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .cta p {
+      max-width: 720px;
+      margin-top: 18px;
+      color: rgba(255, 255, 255, .82);
+      font-size: 18px;
+    }
+
+    .source-note {
+      padding: 32px clamp(20px, 5vw, 64px);
+      color: var(--muted);
+      font-size: 13px;
+      background: #f4f8f5;
+    }
+
+    .source-note .inner {
+      display: grid;
+      gap: 6px;
+    }
+
+    .source-note a { color: var(--accent-dark); }
+
+    @media (max-width: 860px) {
+      .site-header {
+        position: absolute;
+        align-items: flex-start;
+      }
+
+      .nav {
+        display: none;
+      }
+
+      .hero {
+        min-height: 860px;
+      }
+
+      .hero::before {
+        background-image: linear-gradient(180deg, rgba(6, 18, 15, .72), rgba(6, 18, 15, .5) 42%, rgba(6, 18, 15, .86) 100%), url("./assets/fukuyama-lab-hero.png");
+        background-position: 60% center;
+      }
+
+      .hero-metrics,
+      .proof-grid,
+      .news-grid,
+      .split,
+      .research,
+      .cta .inner {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-inner {
+        padding-bottom: 34px;
+      }
+
+      .hero-metrics {
+        margin-top: 34px;
+      }
+
+      .metric {
+        padding: 14px 16px;
+      }
+
+      .cta .button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" aria-label="サイトヘッダー">
+    <div class="brand">福山研</div>
+    <nav class="nav" aria-label="主要ナビゲーション">
+      <a href="#strain">乳酸菌麻布株</a>
+      <a href="#collaboration">産学連携</a>
+      <a href="#research">研究内容</a>
+      <a href="#news">最新ニュース</a>
+      <a href="#contact">お問い合わせ</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-label="福山研トップ">
+      <div class="hero-inner">
+        <p class="eyebrow">Azabu Fukuyama Lab</p>
+        <h1>福山研</h1>
+        <p class="hero-copy">犬には犬の乳酸菌。乳酸菌麻布株を軸に、伴侶動物の健康と企業の製品開発をつなぐ獣医薬理学研究を進めています。</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#contact">乳酸菌麻布株の使用・共同研究を相談する</a>
+          <a class="button secondary" href="#research">研究テーマを見る</a>
+        </div>
+        <div class="hero-metrics" aria-label="研究室の特徴">
+          <div class="metric">
+            <strong>30社以上</strong>
+            <span>企業・外部機関との連携実績</span>
+          </div>
+          <div class="metric">
+            <strong>特許</strong>
+            <span>乳酸菌麻布株に関する知的財産</span>
+          </div>
+          <div class="metric">
+            <strong>基礎から臨床へ</strong>
+            <span>細胞・動物・動物病院連携研究</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="strain">
+      <div class="inner split">
+        <div>
+          <p class="section-kicker">Featured Research Seed</p>
+          <h2>乳酸菌麻布株を、製品開発の起点に。</h2>
+          <p class="lead">乳酸菌麻布株は、麻布大学での研究成果から生まれた犬由来乳酸菌です。福山研では、伴侶動物の健康維持、アレルギー・歯周病領域、ペットヘルスケア製品への応用を見据え、企業との共同研究を進めています。</p>
+          <ul class="check-list">
+            <li>犬から分離した乳酸菌を用いた、犬のための乳酸菌製品開発</li>
+            <li>飲む、なめる、食べる、塗る、貼るなど多様な製品形態への展開可能性</li>
+            <li>特開2021-136951、特開2023-037613、特許第7515153号として紹介</li>
+          </ul>
+        </div>
+        <figure class="image-panel" aria-label="乳酸菌麻布株の研究開発イメージ">
+          <img src="./assets/azabu-strain-product-research.png" alt="研究者が乳酸菌培養物とペットヘルスケア製品の試作品を扱う研究開発イメージ">
+        </figure>
+      </div>
+    </section>
+
+    <section id="collaboration" class="band">
+      <div class="inner">
+        <p class="section-kicker">For Companies</p>
+        <h2>企業の皆さまへ。評価系から製品化まで相談できます。</h2>
+        <p class="lead">福山研では、医学、化粧品、獣医学、安全性評価関連企業をはじめとする企業・外部研究機関との産学官共同研究を積極的に実施しています。</p>
+        <div class="proof-grid">
+          <article class="proof">
+            <h3>乳酸菌麻布株の活用</h3>
+            <p>ペットフード、サプリメント、デンタルケア、スキンケアなど、犬由来乳酸菌の特性を活かした製品開発を検討できます。</p>
+          </article>
+          <article class="proof">
+            <h3>薬効・機能性評価</h3>
+            <p>アレルギー、歯周病、皮膚疾患、関節炎などを対象に、培養細胞、細菌、実験動物、臨床研究を組み合わせた評価を行います。</p>
+          </article>
+          <article class="proof">
+            <h3>安全性評価</h3>
+            <p>かび毒、吸入毒性、免疫毒性、皮膚感作性など、獣医薬理学・毒性学の知見を活かした研究相談に対応します。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="research">
+      <div class="inner research">
+        <div>
+          <p class="section-kicker">Research Areas</p>
+          <h2>伴侶動物と人の健康を、基礎研究から社会実装へ。</h2>
+          <p class="lead">福山研の中心テーマは、犬猫の歯周病、アレルギー、毒性評価、犬由来乳酸菌です。疾患メカニズムの理解と、予防・治療・製品開発への応用を同時に見据えています。</p>
+        </div>
+        <ol class="topic-list">
+          <li><b>01</b><span>犬猫の歯周病と口腔環境に関する研究</span></li>
+          <li><b>02</b><span>アレルギー疾患の発症機序と制御に関する研究</span></li>
+          <li><b>03</b><span>かび毒、吸入毒性、免疫毒性、皮膚感作性などの毒性評価</span></li>
+          <li><b>04</b><span>乳酸菌麻布株を中心とした犬由来乳酸菌の機能解析と応用</span></li>
+          <li><b>05</b><span>動物病院、企業、外部研究機関と連携した臨床・共同研究</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="inner">
+        <p class="section-kicker">Graduate Students</p>
+        <h2>博士課程・修士課程を目指す方へ。</h2>
+        <p class="lead">福山研では、即戦力となる研究者・専門家の育成を目指しています。大学院での研究を通じて、実験計画、薬効評価、安全性評価、論文作成、共同研究の進め方を実践的に学ぶことができます。</p>
+      </div>
+    </section>
+
+    <section id="news">
+      <div class="inner">
+        <p class="section-kicker">News</p>
+        <h2>最新ニュース</h2>
+        <p class="lead">プレスリリース、新規論文、乳酸菌麻布株を使用した商品を中心に掲載します。</p>
+        <div class="news-grid">
+          <article class="news-item">
+            <time datetime="2026-03">2026年3月</time>
+            <h3>HÜGBIO® 乳酸菌入りデンタルケアガム発売発表</h3>
+            <p>麻布大学の研究成果から生まれた犬由来乳酸菌を採用した新商品として、発売が発表されました。</p>
+          </article>
+          <article class="news-item">
+            <span class="news-label">新規論文</span>
+            <h3>歯周病、アレルギー、毒性評価に関する研究業績</h3>
+            <p>福山研では、伴侶動物の疾患や機能性素材に関する研究成果を継続的に発表しています。</p>
+          </article>
+          <article class="news-item">
+            <span class="news-label">麻布株使用商品</span>
+            <h3>乳酸菌麻布株を活用した製品情報</h3>
+            <p>麻布株を使用した商品や共同研究成果は、確認できた情報から順次掲載します。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="cta">
+      <div class="inner">
+        <div>
+          <p class="section-kicker" style="color: rgba(255,255,255,.72);">Contact</p>
+          <h2>共同研究・乳酸菌麻布株の使用をご相談ください。</h2>
+          <p>企業の製品開発、受託研究、機能性評価、博士課程・修士課程への進学、歯周病の治験協力に関するご相談を受け付けています。</p>
+        </div>
+        <a class="button primary" href="mailto:research@azabu-u.ac.jp">お問い合わせする</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="source-note">
+    <div class="inner">
+      <p>掲載内容の根拠: 麻布大学 教員紹介、麻布大学 研究シーズ資料、PR TIMES 掲載プレスリリースをもとに作成。</p>
+      <p><a href="https://www.azabu-u.ac.jp/academic_graduate/lab/teacher/vv/tomoki_fukuyama.html">麻布大学 教員紹介</a> / <a href="https://www.azabu-u.ac.jp/cooperation/files/farmalabo2023_dr-fukuyama.pdf">研究シーズ資料 PDF</a> / <a href="https://prtimes.jp/main/html/rd/p/000000021.000065349.html">HÜGBIO® プレスリリース</a></p>
+    </div>
+  </footer>
+</body>
+</html>
